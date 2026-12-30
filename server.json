@@ -1,0 +1,30 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "io.github.dese-os/mcp-pii-airlock",
+  "title": "MCP PII Airlock",
+  "description": "Zero-unsafe Rust MCP stdio PII/secret redaction airlock with SHA-256 hash-chained audit logs.",
+  "version": "0.2.0",
+  "websiteUrl": "https://deseos.cloud/en",
+  "repository": {
+    "url": "https://github.com/dese-os/mcp-pii-airlock",
+    "source": "github"
+  },
+  "_meta": {
+    "io.modelcontextprotocol.registry/publisher-provided": {
+      "transport": "stdio",
+      "entrypoint": "mcp-pii-airlock serve",
+      "install": "cargo install --git https://github.com/dese-os/mcp-pii-airlock --tag v0.2.0",
+      "license": "MIT OR Apache-2.0",
+      "tools": [
+        "scrub_pii",
+        "inspect_tool_call",
+        "verify_audit_chain"
+      ],
+      "safety": {
+        "unsafe_code": "forbid",
+        "unwrap_used": "deny",
+        "expect_used": "deny"
+      }
+    }
+  }
+}
