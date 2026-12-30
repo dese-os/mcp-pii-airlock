@@ -1,6 +1,8 @@
 #![forbid(unsafe_code)]
 #![deny(clippy::unwrap_used, clippy::expect_used)]
 
+mod mcp_server;
+
 use mcp_pii_airlock::{
     inspect_mcp_call, scrub_text, AirlockOutcome, AirlockPolicy, AuditEntry, AuditLedger,
 };
@@ -8,12 +10,14 @@ use serde_json::Value;
 use std::env;
 use std::fs;
 use std::io::{self, Read};
+use std::path::PathBuf;
 use std::process;
 
 fn print_usage() {
     eprintln!(
         "mcp-pii-airlock v{}\n\
          Usage:\n  \
+           mcp-pii-airlock serve [--deny-tool <pattern>]... [--redact-emails] [--audit-log <path>]\n  \
            mcp-pii-airlock scrub [--input <path>] [--deny-tool <pattern>]... [--redact-emails]\n  \
            mcp-pii-airlock verify-chain <audit.jsonl>",
         env!("CARGO_PKG_VERSION")
@@ -150,9 +154,46 @@ fn cmd_verify_chain(args: &[String]) -> i32 {
     }
 }
 
+fn cmd_serve(args: &[String]) -> i32 {
+    let mut policy = AirlockPolicy::default();
+    let mut audit_log: Option<PathBuf> = None;
+    let mut i = 0usize;
+    while i < args.len() {
+        match args[i].as_str() {
+            "--deny-tool" => {
+                if i + 1 >= args.len() {
+                    eprintln!("error: --deny-tool requires a pattern");
+                    return 1;
+                }
+                policy.denied_tools.push(args[i + 1].clone());
+                i += 2;
+            }
+            "--redact-emails" => {
+                policy.redact_emails = true;
+                i += 1;
+            }
+            "--audit-log" => {
+                if i + 1 >= args.len() {
+                    eprintln!("error: --audit-log requires a path");
+                    return 1;
+                }
+                audit_log = Some(PathBuf::from(&args[i + 1]));
+                i += 2;
+            }
+            other => {
+                eprintln!("error: unknown flag `{other}`");
+                print_usage();
+                return 1;
+            }
+        }
+    }
+    mcp_server::run_stdio_server(mcp_server::ServerConfig { policy, audit_log })
+}
+
 fn main() {
     let args: Vec<String> = env::args().skip(1).collect();
     let code = match args.first().map(String::as_str) {
+        Some("serve") => cmd_serve(&args[1..]),
         Some("scrub") => cmd_scrub(&args[1..]),
         Some("verify-chain") => cmd_verify_chain(&args[1..]),
         Some("-h" | "--help" | "help") | None => {

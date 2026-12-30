@@ -459,18 +459,28 @@ pub fn scrub_text(input: &str, policy: &AirlockPolicy) -> ScrubResult {
             text = re
                 .replace_all(&text, |caps: &regex::Captures<'_>| {
                     let raw = &caps[0];
-                    if is_valid_iban(raw) {
-                        count += 1;
-                        kinds.insert(RedactionKind::Iban);
-                        let cc: String = raw
-                            .chars()
-                            .filter(char::is_ascii_alphanumeric)
-                            .take(2)
-                            .map(|c| c.to_ascii_uppercase())
-                            .collect();
-                        format!("[REDACTED:IBAN:{cc}**...****]")
-                    } else {
-                        raw.to_owned()
+                    // If a spaced match swallowed a trailing short word (e.g. "DE89...00 card"),
+                    // shrink by space-separated tokens so valid IBAN prefixes are still redacted.
+                    let mut end = raw.len();
+                    loop {
+                        let candidate = &raw[..end];
+                        if is_valid_iban(candidate) {
+                            count += 1;
+                            kinds.insert(RedactionKind::Iban);
+                            let cc: String = candidate
+                                .chars()
+                                .filter(char::is_ascii_alphanumeric)
+                                .take(2)
+                                .map(|c| c.to_ascii_uppercase())
+                                .collect();
+                            let tail = &raw[end..];
+                            return format!("[REDACTED:IBAN:{cc}**...****]{tail}");
+                        }
+                        if let Some(pos) = candidate.rfind(' ') {
+                            end = pos;
+                        } else {
+                            return raw.to_owned();
+                        }
                     }
                 })
                 .into_owned();

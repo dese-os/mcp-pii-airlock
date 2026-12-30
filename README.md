@@ -4,8 +4,8 @@
 
 **Deterministic, `#![forbid(unsafe_code)]` Rust PII & Secret Redaction Airlock + SHA-256 Hash-Chained Audit Log for Model Context Protocol (MCP) & AI Agents**
 
-[![Release v0.1.0](https://img.shields.io/github/v/release/dese-os/mcp-pii-airlock?style=flat-square&color=1D4ED8&label=Release)](https://github.com/dese-os/mcp-pii-airlock/releases/tag/v0.1.0)
-[![Tests](https://img.shields.io/badge/Tests-9%2F9%20Conformance-047857?style=flat-square)](tests/conformance.rs)
+[![Release v0.2.0](https://img.shields.io/github/v/release/dese-os/mcp-pii-airlock?style=flat-square&color=1D4ED8&label=Release)](https://github.com/dese-os/mcp-pii-airlock/releases/tag/v0.2.0)
+[![Tests](https://img.shields.io/badge/Tests-11%2F11%20Passing-047857?style=flat-square)](tests/conformance.rs)
 [![License: MIT OR Apache-2.0](https://img.shields.io/badge/License-MIT%20OR%20Apache--2.0-1D4ED8?style=flat-square)](LICENSE-MIT)
 [![Rust](https://img.shields.io/badge/Rust-1.80%2B-090D16?style=flat-square&logo=rust)](Cargo.toml)
 [![Safety](https://img.shields.io/badge/%23!%5Bforbid(unsafe__code)%5D-enforced-047857?style=flat-square)](src/lib.rs)
@@ -54,7 +54,29 @@ flowchart LR
 
 ## 30-Second Quickstart
 
-### 1. CLI Airlock (`scrub` & `verify-chain`)
+### 1. Native MCP Stdio Server (`v0.2.0` — Claude Desktop, Cursor, Antigravity)
+
+`mcp-pii-airlock serve` speaks **Model Context Protocol (`2024-11-05`) JSON-RPC 2.0 over stdio** and exposes 3 tools: `scrub_pii`, `inspect_tool_call`, and `verify_audit_chain`.
+
+```json
+{
+  "mcpServers": {
+    "mcp-pii-airlock": {
+      "command": "mcp-pii-airlock",
+      "args": ["serve", "--deny-tool", "db.drop_*", "--audit-log", "/tmp/airlock-audit.jsonl"]
+    }
+  }
+}
+```
+
+Or run via Docker (multi-stage static Alpine image, non-root `airlock` user):
+
+```bash
+docker build -t mcp-pii-airlock .
+docker run --rm -i mcp-pii-airlock serve --deny-tool "shell.*"
+```
+
+### 2. CLI Airlock (`scrub` & `verify-chain`)
 
 ```bash
 # Scrub an MCP tools/call JSON-RPC payload and block destructive tools
@@ -77,7 +99,7 @@ Output (`stdout`):
 }
 ```
 
-### 2. Rust Library
+### 3. Rust Library
 
 ```rust
 use mcp_pii_airlock::{inspect_mcp_call, AirlockPolicy, AuditLedger};
@@ -118,9 +140,18 @@ assert!(AuditLedger::verify_chain(ledger.entries()).is_ok());
 
 ---
 
+## Glama MCP Server Listing
+
+Explore the server metadata, browse its 3 tools (`scrub_pii`, `inspect_tool_call`, `verify_audit_chain`), and test it interactively on **[Glama](https://glama.ai/mcp/servers/dese-os/mcp-pii-airlock)**:
+
+- Browse tools, policy schema, and security score on the [Glama MCP Server listing](https://glama.ai/mcp/servers/dese-os/mcp-pii-airlock).
+- Test calls online using the [Glama MCP Inspector](https://glama.ai/mcp/inspector).
+
+---
+
 ## Part of the DESE-Harness Sovereignty Initiative
 
-`mcp-pii-airlock` is the standalone open-source policy and PII redaction boundary extracted from our **DESE-Harness** engineering architecture at **[DESE OS](https://deseos.cloud/en)** ([DESE Technology Engineering](https://dese.com.tr/)). It powers the foundational zero-PII inspection layer supporting our European data-sovereignty roadmap (including open-source MCP firewall tooling submitted to **NLnet Restack Fund**, Ref `2027-01-243`).
+`mcp-pii-airlock` is the standalone open-source policy and PII redaction boundary extracted from our **DESE-Harness** engineering architecture at **[DESE OS](https://deseos.cloud/en)** ([DESE Technology Engineering](https://dese.com.tr/)). Explore the full multi-tenant Business OS in our zero-signup live sandbox at **[app.deseos.cloud/demo?rol=ofis](https://app.deseos.cloud/demo?rol=ofis)**. It powers the foundational zero-PII inspection layer supporting our European data-sovereignty roadmap (including open-source MCP firewall tooling submitted to **NLnet Restack Fund**, Ref `2027-01-243`).
 
 ## License
 
