@@ -4,7 +4,8 @@
 
 **Deterministic, `#![forbid(unsafe_code)]` Rust PII & Secret Redaction Airlock + SHA-256 Hash-Chained Audit Log for Model Context Protocol (MCP) & AI Agents**
 
-[![CI](https://github.com/dese-os/mcp-pii-airlock/actions/workflows/ci.yml/badge.svg)](https://github.com/dese-os/mcp-pii-airlock/actions/workflows/ci.yml)
+[![Release v0.1.0](https://img.shields.io/github/v/release/dese-os/mcp-pii-airlock?style=flat-square&color=1D4ED8&label=Release)](https://github.com/dese-os/mcp-pii-airlock/releases/tag/v0.1.0)
+[![Tests](https://img.shields.io/badge/Tests-9%2F9%20Conformance-047857?style=flat-square)](tests/conformance.rs)
 [![License: MIT OR Apache-2.0](https://img.shields.io/badge/License-MIT%20OR%20Apache--2.0-1D4ED8?style=flat-square)](LICENSE-MIT)
 [![Rust](https://img.shields.io/badge/Rust-1.80%2B-090D16?style=flat-square&logo=rust)](Cargo.toml)
 [![Safety](https://img.shields.io/badge/%23!%5Bforbid(unsafe__code)%5D-enforced-047857?style=flat-square)](src/lib.rs)
