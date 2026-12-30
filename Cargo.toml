@@ -1,0 +1,26 @@
+[package]
+name = "mcp-pii-airlock"
+version = "0.1.0"
+edition = "2021"
+rust-version = "1.80"
+authors = ["DESE Technology Engineering <info@deseos.cloud>"]
+description = "Deterministic, #![forbid(unsafe_code)] Rust PII & secret redaction airlock and SHA-256 hash-chained audit log for Model Context Protocol (MCP) & AI agents."
+license = "MIT OR Apache-2.0"
+homepage = "https://deseos.cloud/en"
+repository = "https://github.com/dese-os/mcp-pii-airlock"
+readme = "README.md"
+keywords = ["mcp", "pii", "guardrails", "ai-safety", "audit"]
+categories = ["command-line-utilities", "development-tools", "text-processing"]
+
+[dependencies]
+regex = "1.11"
+serde = { version = "1.0", features = ["derive"] }
+serde_json = "1.0"
+sha2 = "0.10"
+
+[lints.rust]
+unsafe_code = "forbid"
+
+[lints.clippy]
+unwrap_used = "deny"
+expect_used = "deny"

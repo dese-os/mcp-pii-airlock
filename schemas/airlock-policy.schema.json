@@ -1,0 +1,41 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/dese-os/mcp-pii-airlock/blob/main/schemas/airlock-policy.schema.json",
+  "title": "MCP PII Airlock Policy",
+  "description": "Declarative runtime policy configuration for mcp-pii-airlock.",
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "denied_tools": {
+      "type": "array",
+      "description": "Tool name glob patterns (* wildcard) blocked fail-closed before execution.",
+      "items": { "type": "string" },
+      "default": []
+    },
+    "redact_ibans": {
+      "type": "boolean",
+      "description": "Enable ISO 13616 MOD-97 IBAN verification and redaction.",
+      "default": true
+    },
+    "redact_cards": {
+      "type": "boolean",
+      "description": "Enable Luhn payment card verification and redaction.",
+      "default": true
+    },
+    "redact_tckn": {
+      "type": "boolean",
+      "description": "Enable 11-digit Turkish National ID (TCKN) checksum redaction.",
+      "default": true
+    },
+    "redact_secrets": {
+      "type": "boolean",
+      "description": "Enable cloud API token, JWT, and PEM private key redaction.",
+      "default": true
+    },
+    "redact_emails": {
+      "type": "boolean",
+      "description": "Enable strict email address redaction.",
+      "default": false
+    }
+  }
+}
