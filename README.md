@@ -9,6 +9,8 @@
 [![License: MIT OR Apache-2.0](https://img.shields.io/badge/License-MIT%20OR%20Apache--2.0-1D4ED8?style=flat-square)](LICENSE-MIT)
 [![Rust](https://img.shields.io/badge/Rust-1.80%2B-090D16?style=flat-square&logo=rust)](Cargo.toml)
 [![Safety](https://img.shields.io/badge/%23!%5Bforbid(unsafe__code)%5D-enforced-047857?style=flat-square)](src/lib.rs)
+[![Listed on mcpservers.org](https://mcpservers.org/badge.svg)](https://mcpservers.org/servers/dese-os/mcp-pii-airlock)
+[![TensorBlock MCP Index](https://img.shields.io/badge/TensorBlock-MCP%20Index-1D4ED8?style=flat-square)](https://tensorblock.co/mcp/servers/github-dese-os-mcp-pii-airlock-fdc9ae9b)
 [![DESE OS](https://img.shields.io/badge/DESE%20OS-deseos.cloud-2563EB?style=flat-square)](https://deseos.cloud/en)
 
 </div>
